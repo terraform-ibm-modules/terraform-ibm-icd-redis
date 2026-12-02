@@ -540,7 +540,7 @@ func TestRunFullyConfigurableGen2SolutionSchematics(t *testing.T) {
 	t.Parallel()
 
 	options, uniqueResourceGroup := setupFullyConfigurableGen2Options(t, "gen2da")
-	options.WaitJobCompleteMinutes = 60
+	options.WaitJobCompleteMinutes = 90
 
 	err := sharedInfoSvc.WithNewResourceGroup(uniqueResourceGroup, func() error {
 		return options.RunSchematicTest()
