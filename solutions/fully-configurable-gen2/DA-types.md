@@ -30,6 +30,11 @@ You can specify a set of IAM credentials to connect to the database with the `se
     "endpoint": "private"
   },
   {
+    "name": "redis-reader-resource-key",
+    "role": "Reader",
+    "endpoint": "private"
+  },
+  {
     "name": "redis-writer-resource-key",
     "role": "Writer"
   }
