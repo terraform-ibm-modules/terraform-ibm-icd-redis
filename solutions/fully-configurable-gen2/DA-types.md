@@ -17,7 +17,7 @@ You can specify a set of IAM credentials to connect to the database with the `se
 ### Options for service_credential_names
 
 - `name` (required): A unique human-readable name that identifies this resource key.
-- `role` (optional, default = `Writer`): The IAM service role assigned to the credential. Valid values are `Manager` and `Writer`.
+- `role` (optional, default = `Writer`): The IAM service role assigned to the credential. Valid values are `Manager`, `Writer` and `Reader`.
 - `endpoint` (optional, default = `private`): The endpoint type for the resource key. Valid values are `private` and `public`.
 
 ### Example service credentials
@@ -78,7 +78,7 @@ The following example includes all the configuration options for four service cr
     "service_credentials": [                                              # pragma: allowlist secret
       {
         "secret_name": "cred-1"
-        "service_credentials_source_service_role_crn":  "crn:v1:bluemix:public:iam::::role:Editor"
+        "service_credentials_source_service_role_crn":  "crn:v1:bluemix:public:iam::::role:Writer"
         "secret_labels": ["test-editor-1", "test-editor-2"]
         "secret_auto_rotation": true
         "secret_auto_rotation_unit": "day"
@@ -88,7 +88,7 @@ The following example includes all the configuration options for four service cr
       },
       {
         "secret_name": "cred-2"
-        "service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Viewer"
+        "service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Reader"
       }
     ]
   },
@@ -97,7 +97,7 @@ The following example includes all the configuration options for four service cr
     "service_credentials": [                                              # pragma: allowlist secret
       {
         "secret_name": "cred-3"
-        "service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Viewer"
+        "service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Reader"
       }
     ]
   }
