@@ -102,7 +102,7 @@ The following example includes all the configuration options for four service cr
     "service_credentials": [                                              # pragma: allowlist secret
       {
         "secret_name": "cred-3"
-        "service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Reader"
+        "service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Manager"
       }
     ]
   }
