@@ -120,7 +120,7 @@ variable "service_credential_names" {
   description = "A list of service credential resource keys to be created for the Redis instance. [Learn more](https://github.com/terraform-ibm-modules/terraform-ibm-icd-redis/blob/main/solutions/fully-configurable-gen2/DA-types.md#svc-credential-name)"
   type = list(object({
     name     = string
-    role     = optional(string, "Writer")
+    role     = optional(string, "Viewer")
     endpoint = optional(string, "private")
   }))
   default = []
