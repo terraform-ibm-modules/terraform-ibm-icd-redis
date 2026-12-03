@@ -277,6 +277,7 @@ locals {
           service_credential_secret_description       = secret.service_credential_secret_description
           service_credentials_source_service_role_crn = secret.service_credentials_source_service_role_crn
           service_credentials_source_service_crn      = local.redis_crn
+          service_credentials_parameters              = { role_crn = secret.service_credentials_source_service_role_crn }
           secret_type                                 = "service_credentials" #checkov:skip=CKV_SECRET_6
         }
       ]
@@ -292,7 +293,7 @@ locals {
 module "secrets_manager_service_credentials" {
   count   = length(local.secrets) > 0 && var.existing_secrets_manager_instance_crn != null ? 1 : 0
   source  = "terraform-ibm-modules/secrets-manager/ibm//modules/secrets"
-  version = "3.2.2"
+  version = "3.3.0"
   # converted into implicit dependency and removed explicit depends_on time_sleep.wait_for_redis_authorization_policy for this module because of issue https://github.com/terraform-ibm-modules/terraform-ibm-icd-redis/issues/608
   existing_sm_instance_guid   = local.create_secrets_manager_auth_policy > 0 ? time_sleep.wait_for_redis_authorization_policy[0].triggers["secrets_manager_guid"] : local.existing_secrets_manager_instance_guid
   existing_sm_instance_region = local.create_secrets_manager_auth_policy > 0 ? time_sleep.wait_for_redis_authorization_policy[0].triggers["secrets_manager_region"] : local.existing_secrets_manager_instance_region
