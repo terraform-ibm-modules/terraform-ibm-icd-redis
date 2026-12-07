@@ -492,6 +492,10 @@ func setupFullyConfigurableGen2Options(t *testing.T, prefix string) (*testschema
 			"secret_group_name": fmt.Sprintf("%s-secret-group", options.Prefix),
 			"service_credentials": []map[string]string{
 				{
+					"secret_name": fmt.Sprintf("%s-cred-manager", options.Prefix),
+					"service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Manager",
+				},
+				{
 					"secret_name": fmt.Sprintf("%s-cred-reader", options.Prefix),
 					"service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Reader",
 				},
