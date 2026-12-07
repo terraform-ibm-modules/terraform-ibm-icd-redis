@@ -492,12 +492,16 @@ func setupFullyConfigurableGen2Options(t *testing.T, prefix string) (*testschema
 			"secret_group_name": fmt.Sprintf("%s-secret-group", options.Prefix),
 			"service_credentials": []map[string]string{
 				{
+					"secret_name": fmt.Sprintf("%s-cred-manager", options.Prefix),
+					"service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Manager",
+				},
+				{
 					"secret_name": fmt.Sprintf("%s-cred-reader", options.Prefix),
-					"service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Viewer",
+					"service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Reader",
 				},
 				{
 					"secret_name": fmt.Sprintf("%s-cred-writer", options.Prefix),
-					"service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Editor",
+					"service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Writer",
 				},
 			},
 		},
@@ -507,6 +511,11 @@ func setupFullyConfigurableGen2Options(t *testing.T, prefix string) (*testschema
 		{
 			"name":     "redis-admin",
 			"role":     "Manager",
+			"endpoint": "private",
+		},
+		{
+			"name":     "redis-reader",
+			"role":     "Reader",
 			"endpoint": "private",
 		},
 	}
@@ -535,7 +544,7 @@ func TestRunFullyConfigurableGen2SolutionSchematics(t *testing.T) {
 	t.Parallel()
 
 	options, uniqueResourceGroup := setupFullyConfigurableGen2Options(t, "gen2da")
-	options.WaitJobCompleteMinutes = 60
+	options.WaitJobCompleteMinutes = 120
 
 	err := sharedInfoSvc.WithNewResourceGroup(uniqueResourceGroup, func() error {
 		return options.RunSchematicTest()
